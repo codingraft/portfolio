@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import toast from 'react-hot-toast';
-import { Send } from 'lucide-react';
+import { Send, Terminal } from 'lucide-react';
 
 const Contact = () => {
   const formRef = useRef<HTMLFormElement>(null);
@@ -19,90 +19,106 @@ const Contact = () => {
         formRef.current,
         import.meta.env.VITE_PUBLIC_KEY
       );
-      toast.success('Message sent successfully!');
+      toast.success('TRANSMISSION SUCCESSFUL');
       formRef.current.reset();
     } catch (error) {
       console.error('Error sending message:', error);
-      toast.error('Failed to send message. Please try again.');
+      toast.error('TRANSMISSION FAILED');
     }
     setIsSubmitting(false);
   };
 
   return (
-    <section id='contact' className="scroll-mt-24">
-      <div className="space-y-6 max-w-2xl mx-auto text-center">
-        <div className="space-y-3">
-          <span className="text-xs uppercase tracking-[0.35em] text-slate-500 dark:text-slate-400">Contact</span>
-          <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 dark:text-slate-100">
-            Tell me about your next launch.
-          </h2>
-          <p className="text-sm md:text-base text-slate-600 dark:text-slate-300">
-            Share a quick brief and I’ll reply within a day with next steps and timelines.
-          </p>
+    <section id='contact' className="scroll-mt-24 border-t border-slate-800 pt-12">
+      <div className="space-y-12 max-w-2xl mx-auto">
+        <div className="flex items-center gap-4">
+          <span className="text-cyan-400 text-xl font-bold">{'>'} INITIATE_CONTACT</span>
+          <div className="h-px flex-1 bg-slate-800"></div>
         </div>
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="space-y-5 rounded-3xl border border-slate-200/60 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/40 p-6 sm:p-8 text-left"
-        >
-          <div className="space-y-2">
-            <label
-              htmlFor="name"
-              className="text-sm font-medium text-slate-700 dark:text-slate-200"
-            >
-              Name
-            </label>
-            <input
-              type="text" 
-              name="from_name"
-              id="name"
-              required
-              className="w-full rounded-xl border border-slate-300/70 dark:border-slate-700/70 bg-white/80 dark:bg-slate-950/40 px-4 py-3 text-sm text-slate-900 dark:text-slate-100 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 dark:focus:ring-slate-700"
-            />
-          </div>
+        <div className="border border-slate-800 bg-black/80 p-1">
+          <div className="border border-slate-800 p-6 md:p-8 space-y-6">
+            <div className="flex items-center gap-2 text-cyan-500 mb-6 border-b border-slate-800 pb-4">
+              <Terminal className="w-5 h-5" />
+              <span className="text-sm tracking-widest">SECURE_CHANNEL_ESTABLISHED</span>
+            </div>
 
-          <div className="space-y-2">
-            <label
-              htmlFor="email"
-              className="text-sm font-medium text-slate-700 dark:text-slate-200"
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              className="space-y-6"
             >
-              Email
-            </label>
-            <input
-              type="email"
-              name="from_email"
-              id="email"
-              required
-              className="w-full rounded-xl border border-slate-300/70 dark:border-slate-700/70 bg-white/80 dark:bg-slate-950/40 px-4 py-3 text-sm text-slate-900 dark:text-slate-100 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 dark:focus:ring-slate-700"
-            />
-          </div>
+              <div className="space-y-2 group">
+                <label
+                  htmlFor="name"
+                  className="text-xs font-bold text-slate-500 uppercase tracking-wider group-focus-within:text-cyan-400 transition-colors"
+                >
+                  // Enter_Identity
+                </label>
+                <input
+                  type="text" 
+                  name="from_name"
+                  id="name"
+                  required
+                  placeholder="USER_NAME"
+                  className="w-full bg-black border-b border-slate-800 px-4 py-3 text-sm text-slate-300 placeholder-slate-700 focus:border-cyan-500 focus:outline-none focus:bg-cyan-950/10 transition-all font-mono"
+                />
+              </div>
 
-          <div className="space-y-2">
-            <label
-              htmlFor="message"
-              className="text-sm font-medium text-slate-700 dark:text-slate-200"
-            >
-              Message
-            </label>
-            <textarea
-              name="message"
-              id="message"
-              rows={4}
-              required
-              className="w-full rounded-xl border border-slate-300/70 dark:border-slate-700/70 bg-white/80 dark:bg-slate-950/40 px-4 py-3 text-sm text-slate-900 dark:text-slate-100 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 dark:focus:ring-slate-700"
-            ></textarea>
-          </div>
+              <div className="space-y-2 group">
+                <label
+                  htmlFor="email"
+                  className="text-xs font-bold text-slate-500 uppercase tracking-wider group-focus-within:text-fuchsia-400 transition-colors"
+                >
+                  // Enter_Coordinates
+                </label>
+                <input
+                  type="email"
+                  name="from_email"
+                  id="email"
+                  required
+                  placeholder="EMAIL_ADDRESS"
+                  className="w-full bg-black border-b border-slate-800 px-4 py-3 text-sm text-slate-300 placeholder-slate-700 focus:border-fuchsia-500 focus:outline-none focus:bg-fuchsia-950/10 transition-all font-mono"
+                />
+              </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-medium tracking-wide text-white hover:bg-slate-700 disabled:opacity-60 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
-          >
-            <Send className="w-4 h-4" />
-            <span>{isSubmitting ? 'Sending…' : 'Send message'}</span>
-          </button>
-        </form>
+              <div className="space-y-2 group">
+                <label
+                  htmlFor="message"
+                  className="text-xs font-bold text-slate-500 uppercase tracking-wider group-focus-within:text-yellow-400 transition-colors"
+                >
+                  // Enter_Payload
+                </label>
+                <textarea
+                  name="message"
+                  id="message"
+                  rows={4}
+                  required
+                  placeholder="MESSAGE_CONTENT..."
+                  className="w-full bg-black border-b border-slate-800 px-4 py-3 text-sm text-slate-300 placeholder-slate-700 focus:border-yellow-500 focus:outline-none focus:bg-yellow-950/10 transition-all font-mono resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full group relative px-6 py-4 bg-cyan-950/20 border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-black transition-all duration-300 uppercase tracking-wider text-sm font-bold mt-8"
+              >
+                <span className="flex items-center justify-center gap-2">
+                  {isSubmitting ? (
+                    <>
+                      <span className="animate-spin">/</span> TRANSMITTING...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" /> [ EXECUTE_TRANSMISSION ]
+                    </>
+                  )}
+                </span>
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   );

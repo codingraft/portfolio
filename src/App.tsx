@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Toaster } from "react-hot-toast";
-import { Moon, Sun } from "lucide-react";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -9,81 +7,57 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false);
-
-  const toggleTheme = () => {
-    setDarkMode(!darkMode);
-  };
-
   return (
-    <div className={darkMode ? "dark" : ""}>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
-        <header className="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/70 bg-slate-50/90 dark:bg-slate-950/80 backdrop-blur supports-[backdrop-filter]:backdrop-blur">
-          <div className="max-w-5xl mx-auto flex items-center justify-between h-16 px-4 sm:px-6">
-            <a
-              href="#hero"
-              className="text-sm font-semibold tracking-widest uppercase text-slate-500 dark:text-slate-400"
-            >
-              Codingraft
-            </a>
-            <nav className="hidden md:flex items-center gap-8 text-sm text-slate-600 dark:text-slate-300">
-              <a
-                href="#about"
-                className="hover:text-slate-900 dark:hover:text-white"
-              >
-                About
-              </a>
-              <a
-                href="#skills"
-                className="hover:text-slate-900 dark:hover:text-white"
-              >
-                Skills
-              </a>
-              <a
-                href="#projects"
-                className="hover:text-slate-900 dark:hover:text-white"
-              >
-                Projects
-              </a>
-              <a
-                href="#contact"
-                className="hover:text-slate-900 dark:hover:text-white"
-              >
-                Contact
-              </a>
-            </nav>
-            <div className="flex items-center gap-3">
-              <a
-                href="#contact"
-                className="hidden sm:inline-flex items-center rounded-full border border-slate-300/70 dark:border-slate-700/70 px-4 py-2 text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-600"
-              >
-                Say hello
-              </a>
-              <button
-                onClick={toggleTheme}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300/70 dark:border-slate-700/70 bg-white/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-600"
-                aria-label="Toggle theme"
-              >
-                {darkMode ? (
-                  <Sun className="w-4 h-4" />
-                ) : (
-                  <Moon className="w-4 h-4" />
-                )}
-              </button>
-            </div>
+    <div className="min-h-screen bg-black text-slate-300 font-mono relative overflow-hidden crt selection:bg-cyan-500 selection:text-black">
+      <div className="scanline"></div>
+      
+      {/* System Status Bar */}
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-800 bg-black/90 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 h-12 flex items-center justify-between text-xs md:text-sm">
+          <div className="flex items-center gap-4">
+            <span className="animate-pulse text-green-500">● SYSTEM ONLINE</span>
+            <span className="hidden sm:inline text-slate-700">|</span>
+            <span className="hidden sm:inline text-slate-500">MEM: 64TB OK</span>
           </div>
-        </header>
+          
+          <nav className="hidden md:flex items-center gap-8">
+            {['About', 'Skills', 'Projects', 'Contact'].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="hover:text-cyan-400 hover:bg-cyan-950/30 px-2 py-1 transition-colors uppercase tracking-widest text-slate-400"
+              >
+                [{item}]
+              </a>
+            ))}
+          </nav>
 
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-24 md:space-y-32">
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Contact />
-        </main>
-        <Footer />
-        <Toaster position="bottom-right" />
-      </div>
+          <div className="flex items-center gap-4">
+            <span className="text-fuchsia-500">v2.0.4</span>
+          </div>
+        </div>
+      </header>
+
+      <main className="pt-20 pb-10 px-4 max-w-6xl mx-auto space-y-32 relative z-10">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
+
+      <Footer />
+      <Toaster 
+        position="bottom-right"
+        toastOptions={{
+          style: {
+            background: '#000',
+            border: '1px solid #00f3ff',
+            color: '#00f3ff',
+            fontFamily: 'Share Tech Mono, monospace',
+          },
+        }}
+      />
     </div>
   );
 }
