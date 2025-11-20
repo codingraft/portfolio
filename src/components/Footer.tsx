@@ -5,23 +5,27 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/60 dark:border-slate-800/70">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-2">
-            <p className="text-sm font-semibold tracking-widest uppercase text-slate-500 dark:text-slate-400">
-              Codingraft
-            </p>
-            <p className="max-w-md text-sm text-slate-600 dark:text-slate-300">
-              Full Stack Engineer focused on calm, intentional product experiences.
+    <footer className="border-t border-green-900 bg-black/90 backdrop-blur-sm relative z-20">
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex flex-col items-center md:items-start gap-2">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <span className="text-green-500 font-bold tracking-widest uppercase text-sm">
+                SYSTEM_STATUS: STABLE
+              </span>
+            </div>
+            <p className="text-green-700 text-xs font-mono">
+              ID: CODINGRAFT_V2.0 // SESSION_ACTIVE
             </p>
           </div>
-          <div className="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+
+          <div className="flex items-center gap-6">
             <a
               href="https://github.com/codingraft"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-900 dark:hover:text-white"
+              className="text-green-700 hover:text-green-400 transition-colors"
             >
               <Github className="w-5 h-5" />
             </a>
@@ -29,27 +33,22 @@ const Footer = () => {
               href="https://linkedin.com/in/vaibhavg9/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-900 dark:hover:text-white"
+              className="text-green-700 hover:text-green-400 transition-colors"
             >
               <Linkedin className="w-5 h-5" />
             </a>
             <a
               href="mailto:gvaibhav864@gmail.com"
-              className="hover:text-slate-900 dark:hover:text-white"
+              className="text-green-700 hover:text-green-400 transition-colors"
             >
               <Mail className="w-5 h-5" />
             </a>
           </div>
-        </div>
 
-        <div className="flex flex-col gap-4 text-sm text-slate-500 dark:text-slate-400 md:flex-row md:items-center md:justify-between">
-          <p>© {currentYear} Codingraft. All rights reserved.</p>
-          <nav className="flex flex-wrap gap-4">
-            <a href="#about" className="hover:text-slate-900 dark:hover:text-white">About</a>
-            <a href="#skills" className="hover:text-slate-900 dark:hover:text-white">Skills</a>
-            <a href="#projects" className="hover:text-slate-900 dark:hover:text-white">Projects</a>
-            <a href="#contact" className="hover:text-slate-900 dark:hover:text-white">Contact</a>
-          </nav>
+          <div className="text-green-800 text-xs font-mono text-center md:text-right">
+            <p>© {currentYear} CODINGRAFT_SYSTEMS_INC.</p>
+            <p>ALL_RIGHTS_RESERVED // END_OF_LINE</p>
+          </div>
         </div>
       </div>
     </footer>

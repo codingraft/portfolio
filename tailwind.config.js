@@ -5,22 +5,33 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'outfit': ['Outfit', 'sans-serif'],
-        'space-grotesk': ['Space Grotesk', 'sans-serif'],
+        'mono': ['"Share Tech Mono"', 'monospace'],
+        'sans': ['"Share Tech Mono"', 'monospace'],
+      },
+      colors: {
+        cyan: {
+          500: '#00f3ff',
+        },
+        green: {
+          500: '#00ff41',
+        },
+        fuchsia: {
+          500: '#d946ef',
+          600: '#c026d3',
+        },
+        yellow: {
+          400: '#facc15',
+          500: '#eab308',
+        }
       },
       animation: {
-        'gradient': 'gradient 8s linear infinite',
+        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'scan': 'scan 4s linear infinite',
       },
       keyframes: {
-        gradient: {
-          '0%, 100%': {
-            'background-size': '200% 200%',
-            'background-position': 'left center'
-          },
-          '50%': {
-            'background-size': '200% 200%',
-            'background-position': 'right center'
-          },
+        scan: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(100%)' },
         },
       },
     },
